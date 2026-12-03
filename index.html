@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
     <meta name="theme-color" content="#8B5CF6">
-    <meta name="description" content="Fandomium - це фанатський сайт-вікі, на якому ти можеш почитати інформацію про різних персонажів, ігри, аніме, а також пройти квізи по них">
+    <meta name="description"
+          content="Fandomium - це фанатський сайт-вікі, на якому ти можеш почитати інформацію про різних персонажів, ігри, аніме, а також пройти квізи по них">
     <title>Fandomium — фандоми, персонажі та квізи</title>
     <link rel="manifest" href="manifest.json">
     <link rel="preload" href="style.css" as="style">
@@ -13,13 +14,50 @@
     <link rel="canonical" href="https://fandomium.pp.ua/">
 </head>
 <body class="body-center">
-    <picture>
-        <source media="(max-width: 500px)" srcset="logo_mobile.webp">
-        <img src="logo.webp" alt="Логотип Fandomium">
-    </picture>
-    <h1><span id="yellow">Ласкаво просимо у </span><span id="blue">FANDOMIUM!</span></h1>
-    <p id="main-text">Інтерактивний фан портал та вікі для пошуку фандомів, персонажів, та проходження тематичних квізів</p>
+<picture>
+    <source media="(max-width: 500px)" srcset="logo_mobile.webp">
+    <img src="logo.webp" alt="Логотип Fandomium">
+</picture>
+<h1><span id="yellow">Ласкаво просимо у </span><span id="blue">FANDOMIUM!</span></h1>
+<p id="main-text">Інтерактивний фан портал та вікі для пошуку фандомів, персонажів, та проходження тематичних квізів</p>
+<div id="backa">
+<section id="fandoms-and-counter">
     <a id="to-fandoms" href="fandoms.html">Переглянути фандоми</a>
+    <p id="fan-cou">К-ть: X</p>
+</section>
+<section id="characters-and-counter">
     <a id="to-characters" href="characters.html">Переглянути персонажів</a>
+    <p id="char-cou">К-ть: Y</p>
+</section>
+</div>
+<footer>
+    <a href="index">HOME</a>
+    <a href="fandoms">FANDOMS</a>
+    <a href="characters">CHARACTERS</a>
+    <a href="about">ABOUT</a>
+    <a href="quiz">QUIZ</a>
+    <a href="report">REPORT</a>
+</footer>
+<dialog>
+    <h2>А ти знав, що у нас є PWA?</h2>
+    <p>PWA - Progressive Web App (Прогресивний Веб Додаток) це така фішка, яка дозволяє встановити сайт на телефон або комп'ютер як звичайну програму, вона має свою іконку, відкривається в окремому вікні і навіть може працювати без інтернету завдяки кешу.</p>
+    <p>Встановити його можна на всі поширені браузери (правда Firefox там дещо неочевидно і адресний рядок не ховають з міркувань безпеки). На ПК кнопочка встановлення зазвичай знаходиться в адресному рядку, лівіше від зірочки, а в телефонах треба лізти в три крапочки -> Додати на головний екран.</p>
+    <button id='close'>Окей, знатиму</button>
+</dialog>
+<script type="module">
+    import {load} from './load.mjs';
+    async function cou() {
+        const [characters, fandoms] = await Promise.all([load("characters.json"), load("fandoms.json")]);
+        let fandomsCounter = document.getElementById('fan-cou');
+        fandomsCounter.textContent = `Кількість: ${fandoms.length}`;
+        let charactersCounter = document.getElementById('char-cou');
+        charactersCounter.textContent = `Кількість: ${characters.length}`;
+    }
+    cou();
+    const dialog = document.querySelector('dialog');
+    const close = document.querySelector('#close');
+    dialog.showModal();
+    close.addEventListener('click', () => {dialog.close();});
+</script>
 </body>
 </html>

@@ -7,6 +7,9 @@ body {
     font-family: Holtwood One SC, monospace;
     text-align: center;
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 div {align-items: center}
@@ -14,7 +17,7 @@ div {align-items: center}
 nav {
     background-color: #8B5CF6;
     display: grid;
-    grid-template-columns: 2.65fr 3.37fr 1.4fr 1.58fr 1fr;
+    grid-template-columns: 2.55fr 3.27fr 1.3fr 1.48fr 0.9fr 0.5fr;
     align-items: center;
     border-bottom: 4px solid black;
 }
@@ -38,9 +41,9 @@ nav a:not(:first-child) {
     border-left: 5px solid black;
 }
 
-.some {margin: 6px 0 0 0;}
+.some {margin: 0;}
 
-#selected {color: #D9D9D9}
+#selected, #selected-chat {background-color: #D9D9D9}
 
 img {
     border-radius: 25px;
@@ -65,7 +68,7 @@ img {
 
 @media (width <= 500px) {
     #characters {grid-template-columns: repeat(1, 1fr)}
-    a {
+    nav a {
         gap: 0;
         margin: 5px;
         width: 100%;
@@ -85,6 +88,10 @@ img {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
+#start {
+    align-self: center;
+}
+
 .card h2 {
     margin-top: 0;
     line-height: 1.5;
@@ -100,6 +107,33 @@ img {
     transition: background-color 0.2s,
     border-color 0.2s,
     color 0.2s;
+}
+
+footer {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 30px;
+    justify-content: center;
+    margin-top: auto; 
+    padding: 15px 20px;
+    background-color: #8B5CF6;
+}
+
+footer a{
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    font-family: Inconsolata, monospace;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+footer a:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
 }
 
 .answers-list label {
@@ -163,10 +197,11 @@ img {
 button {
     margin-top: 15px;
     padding: 12px 22px;
+    margin-bottom: 15px;
     border: none;
     border-radius: 9px;
     background: #ffc928;
-    color: #ffffff;
+    color: black;
     font-family: Holtwood One SC, monospace;
     font-size: 16px;
     font-weight: bold;
@@ -176,12 +211,13 @@ button {
 }
 
 button:hover {
-    background: #3730a3;
     transform: translateY(-1px);
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible {min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     outline: 3px solid #818cf8;
     outline-offset: 3px;
 }

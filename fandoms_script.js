@@ -64,13 +64,3 @@ if(def) {
 }
 
 listeners(() => fandoms, render, "#fandoms");
-const button = document.querySelector("#sort-button");
-const menu = document.querySelector("#menu");
-
-button.addEventListener("click", function () {
-    if (menu.style.display === "block") {
-        menu.style.display = "none";
-    } else {
-        menu.style.display = "block";
-    }
-});

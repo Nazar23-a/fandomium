@@ -6,9 +6,9 @@ const container = document.querySelector('#pagination');
 import {itemsPerPage, getPageItems, pagination, resetPage} from "./pagination.mjs";
 
 export function searchFn(list, render, selector) {
-    document.querySelector('.nothing')?.remove();
-
     const text = search.value.toLowerCase().trim();
+    if(text.length > 0 && text.length < 3 ) return;
+    document.querySelector('.nothing')?.remove();
     const section = document.querySelector("section");
     let buttons = document.querySelectorAll(".pagination-button");
     const filtered = [...list].filter(element => {
@@ -22,7 +22,8 @@ export function searchFn(list, render, selector) {
         nothing.classList.add("nothing");
         nothing.textContent = "За твоїм запитом нічого не знайдено 🥲";
         buttons.forEach(button => {button.style.display = "none";});
-        document.body.append(nothing);
+        const special = document.getElementById('special');
+        special.append(nothing);
         return
     }
     if(filtered.length <= itemsPerPage) {

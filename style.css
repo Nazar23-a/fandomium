@@ -1,13 +1,41 @@
 * {box-sizing: border-box}
 
-html {scroll-behavior: smooth;}
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     background-color: #151F38;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 .body-center {text-align: center;}
+
+.very-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#fan-cou, #char-cou {
+    color: #008bff
+}
+
+dialog {
+    font-family: "Inconsolata", monospace;
+    border: none;
+    border-radius: 25px;
+    background-color: skyblue;
+}
+
+dialog::backdrop {
+    background: rgba(5, 10, 25, 0.75);
+    backdrop-filter: blur(3px); /* Додасть легке розмиття фону */
+}
 
 button {
     border: none;
@@ -16,9 +44,11 @@ button {
     padding: 7px;
     transition: .5s;
     background-color: #ffc016 ;
-    font-family: Holtwood One SC, monospace;
+    font-family: "Holtwood One SC", monospace;
     cursor: pointer;
 }
+
+a.card.mini-card {text-decoration: none;}
 
 ul, li {
     list-style-type: none;
@@ -30,6 +60,9 @@ ul, li {
     max-height: 400px;
     max-width: 300px;
 }
+
+#main-text {padding: 5px 0 15px 0;}
+
 
 button:hover {
     transform: scale(1.05);
@@ -46,6 +79,8 @@ button:hover {
     font-family: "Fredoka One", monospace;
 }
 
+#devs {padding: 10px}
+
 #yellow {color: #ffc928;}
 
 #blue {color: #008bff;}
@@ -60,10 +95,21 @@ button:hover {
     border-radius: 25px;
 }
 
+#google {
+    text-decoration: none;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.pagination-button.active {
+    background-color: #D9D9D9;
+    color: black;
+}
+
 nav {
     background-color: #8B5CF6;
     display: grid;
-    grid-template-columns: 2.65fr 3.37fr 1.4fr 1.58fr 1fr;
+    grid-template-columns: 2.55fr 3.27fr 1.3fr 1.48fr 0.9fr 0.5fr;
     align-items: center;
     border-bottom: 4px solid black;
 }
@@ -74,7 +120,7 @@ nav a {
     align-items: center;
     justify-content: center;
 
-    font-family: Holtwood One SC, monospace;
+    font-family: "Holtwood One SC", monospace;
     font-size: 24px;
     text-decoration: none;
     color: black;
@@ -94,7 +140,6 @@ search {
 }
 
 #menu {
-    display: none;
     position: absolute;
     top: 100%;
     left: 65%;
@@ -113,25 +158,45 @@ search {
 
 search input {
     border: none;
-    width: 300px;
-    height: 25px;
+    width: 500px;
+    height: 35px;
     border-radius: 10px;
-    font-family: Holtwood One SC, monospace;
+    font-family: "Holtwood One SC", monospace;
     text-align: center;
 }
 
-.some {margin: 6px 0 0 0;}
+.some {margin: 0;}
 
-#selected {color: #D9D9D9}
-#selected-chat {background-color: #D9D9D9;}
+#selected, #selected-chat {background-color: #D9D9D9}
 
 #characters, #fandoms {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
 }
 
+#backa {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    font-family: "Holtwood One SC", monospace;
+}
+
+#fandoms-and-counter, #characters-and-counter {
+    display: grid;
+    grid-template-columns: 1fr; 
+    justify-items: center;      
+    gap: 12px;                  
+    font-family: 'Holtwood One SC', monospace;
+}
+
+#fandoms-and-counter a, #characters-and-counter a {
+    width: 300px;
+    align-self: center;
+}
+
 .card {
     display: flex;
+    position: relative;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -149,16 +214,37 @@ search input {
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
 }
 
+.fav-btn {
+    text-align: center;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(18, 22, 41, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.15s ease;
+}
+
+.fav-btn:hover { transform: scale(1.1); }
+
 label {
     color: #8B5CF6;
-    font-family: Fredoka One, monospace;
+    font-family: "Fredoka One", monospace;
+    font-size: 30px;
 }
 
 form {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     margin: 15px;
+    flex: 1;
 }
 
 form input {
@@ -168,10 +254,21 @@ form input {
     height: 35px;
     border-radius: 10px;
     padding: 0 15px;
-    font-family: Holtwood One SC, monospace;
+    font-family: "Holtwood One SC", monospace;
     font-size: 18px;
     text-align: center;
     margin: 10px;
+}
+
+form button {
+    padding: 12px 22px;
+    border-radius: 9px;
+}
+
+form a {
+    text-decoration: none;
+    color: white;
+    font-family: "Inconsolata", monospace;
 }
 
 .card h3, .card h2, .card p {margin: 7px;}
@@ -179,6 +276,33 @@ form input {
 .card:hover {
     transform: scale(1.05);
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+footer {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 30px;
+    justify-content: center;
+    margin-top: auto; 
+    padding: 15px 20px;
+    background-color: #8B5CF6;
+}
+
+footer a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    font-family: "Inconsolata", monospace;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+footer a:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
 }
 
 img {
@@ -191,7 +315,20 @@ img {
     height: 150px;
 }
 
+.card.mini-card {
+    max-width: 350px;
+    max-height: 350px;
+    padding: 5px;
+}
+
+#related-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
 .heading, .from-fandom {font-family: Fredoka One, monospace;}
+
 .desc {
     font-family: Ancizar Sans, monospace;
     font-size: 20px;
@@ -207,20 +344,66 @@ img {
 
 #pagination {text-align: center;}
 
+/* Індикатор перевірки пароля */
+#pass-rules {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 10px 15px;
+    margin: 5px 0 15px 0;
+    width: 300px;
+    max-width: 90%;
+    text-align: left;
+    font-family: "Inconsolata", monospace;
+    font-size: 15px;
+}
+
+.rule-item {
+    color: #ff6b6b;
+    margin: 4px 0;
+    transition: color 0.2s;
+}
+
+.rule-item.valid {
+    color: #4ade80;
+}
+
+form button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#fav-fan-sec, #fav-char-sec {
+    display: none;
+    width: 100%;
+}
+
+#fav-empty {color: #b0b8d1;}
+
+#f {margin-top: 2rem;}
+
+#special {text-align: center;}
+
 /*Адаптив*/
-@media (width <= 900px) {
+
+@media (width <= 1150px) {
     #characters, #fandoms {grid-template-columns: repeat(3, 1fr)}
     a {gap: 0;}
 }
 
 @media (width <= 700px) {
     #characters, #fandoms {grid-template-columns: repeat(2, 1fr)}
+    #fandoms-and-counter a, #characters-and-counter a {width: 200px}
+    footer {gap: 15px}
 }
 
 @media (width <= 600px) {
     nav {display: flex; flex-direction: column; border-bottom: none;}
     nav a {margin: 5px 0;}
     nav a:not(:first-child) {border-left: none}
+    footer {gap: 5px}
 }
 
 @media (width <= 500px) {
@@ -235,5 +418,7 @@ img {
     }
     nav {display: flex; flex-direction: column;}
     search input {width: 200px;}
+    search {margin: 3px;}
+    #fandoms-and-counter a, #characters-and-counter a {width: 125px}
 }
-@media (width <= 400px) {search input {width: 150px}}
+@media (width <= 400px) {search input {width: 250px}}

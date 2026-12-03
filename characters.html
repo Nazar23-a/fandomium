@@ -14,17 +14,18 @@
 </head>
 <body>
     <nav>
-        <a href="fandoms.html">FANDOMS</a>
-        <a id="selected" href="characters.html">CHARACTERS</a>
-        <a href="about.html">ABOUT</a>
-        <a href="quiz.html">QUIZ</a>
-        <a href="report.html"><img class="some" src="report.webp" alt="Службова картинка"></a>
+        <a href="fandoms">FANDOMS</a>
+        <a id="selected" href="characters">CHARACTERS</a>
+        <a href="about">ABOUT</a>
+        <a href="quiz">QUIZ</a>
+        <a href="report"><img class="some" src="report.webp" alt="Службова картинка"></a>
+        <a href="profile"><img class="some" src="user.svg" alt="Службова картинка"></a>
     </nav>
 <search>
-    <input id="search" type="search" placeholder="Пошук">
+    <input id="search" type="search" placeholder="Введи хоча б 3 букви">
     <button id="search-button">Знайти</button>
     <button id="sort-button">Сортувати</button>
-    <div id="menu">
+    <div id="menu" hidden>
         <button id="default">За замовчуванням</button>
         <button id="alphabetical">За алфавітом</button>
         <button id="reversed-alphabetical">Проти алфавіту</button>
@@ -34,9 +35,16 @@
 </search>
 
 <section id="characters"></section>
-<section id="pagination">
-    <button id="page">1</button>
-</section>
-<button id="top-button">⬆️</button>
+<section id="pagination"></section>
+<section id="special"></section>
+<button id="top-button">↑</button>
+<footer>
+    <a href="index">HOME</a>
+    <a href="fandoms">FANDOMS</a>
+    <a href="characters">CHARACTERS</a>
+    <a href="about">ABOUT</a>
+    <a href="quiz">QUIZ</a>
+    <a href="report">REPORT</a>
+</footer>
 </body>
 </html>

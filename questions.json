@@ -38,24 +38,90 @@
   "question": "Що це?",
   "image": "./img/sponge_bob.webp",
   "imageMobile": "./img/sponge_bob_mobile.webp",
-  "answers": ["la", "Sponge Bob", "la-la-la"],
+  "answers": ["Harry Potter", "Sponge Bob", "Черепашки-ніндзя"],
   "correct": 1
 }, {
   "question": "Що це?",
   "image": "./img/sonic.webp",
   "imageMobile": "./img/sonic_mobile.webp",
-  "answers": ["Sonic", "X", "Y"],
+  "answers": ["Sonic", "Маріо", "Minecraft"],
   "correct": 0
 }, {
   "question": "Що це?",
   "image": "./img/one_piece.webp",
   "imageMobile": "./img/one_piece_mobile.webp",
-  "answers": ["A", "B", "One Piece"],
+  "answers": ["Fate/Apocrypha", "Клинок що знищує демонів", "One Piece"],
   "correct": 2
 }, {
   "question": "Що це?",
   "image": "./img/angry_birds.webp",
   "imageMobile": "./img/angry_birds_mobile.webp",
-  "answers": ["A", "F", "Angry Birds"],
+  "answers": ["Sponge Bob", "Bleach", "Angry Birds"],
   "correct": 2
+}, {
+  "question": "Що це?",
+  "image": "./img/fate.webp",
+  "imageMobile": "./img/fate_mobile.webp",
+  "answers": ["Fate/Apocrypha", "Gravity falls", "Атака титанів"],
+  "correct": 0
+}, {
+  "question": "Що це?",
+  "image": "./img/harry_potter.webp",
+  "imageMobile": "./img/harry_potter_mobile.webp",
+  "answers": ["Gravity falls", "Harry Potter", "Клинок що знищує демонів"],
+  "correct": 1
+}, {
+  "question": "Що це?",
+  "image": "./img/spiderman.webp",
+  "imageMobile": "./img/spiderman_mobile.webp",
+  "answers": ["Spiderman","Маріо", "Черепашки-ніндзя"],
+  "correct": 0
+}, {
+  "question": "Що це?",
+  "image": "./img/rick_and_morty.webp",
+  "imageMobile": "./img/rick_and_morty_mobile.webp",
+  "answers": ["Rick and Morty", "Fate/Apocrypha", "Angry Birds"],
+  "correct": 0
+}, {
+  "question": "Що це?",
+  "image": "./img/haikyu.webp",
+  "imageMobile": "./img/haikyu_mobile.webp",
+  "answers": ["Як приборкати дракона", "JoJo Bizarre Adventures", "Haikyu!!"],
+  "correct": 2
+}, {
+  "question": "Що це?",
+  "image": "./img/bleach.webp",
+  "imageMobile": "./img/bleach_mobile.webp",
+  "answers": ["Rick and Morty", "Bleach", "One Piece"],
+  "correct": 1
+}, {
+  "question": "Що це?",
+  "image": "./img/demon_slayer.webp",
+  "imageMobile": "./img/demon_slayer_mobile.webp",
+  "answers": ["Клинок що знищує демонів", "One Piece", "Angry Birds"],
+  "correct": 0
+}, {
+  "question": "Що це?",
+  "image": "./img/rookie.webp",
+  "imageMobile": "./img/rookie_mobile.webp",
+  "answers": ["Як приборкати дракона", "Rick and Morty", "Новобранець"],
+  "correct": 2
+}, {
+  "question": "Що це?",
+  "image": "./img/tmnt.webp",
+  "imageMobile": "./img/tmnt_mobile.webp",
+  "answers": ["Як приборкати дракона", "Черепашки-ніндзя", "Маріо"],
+  "correct": 1
+}, {
+  "question": "Що це?",
+  "image": "./img/how_to_train_your_dragon.webp",
+  "imageMobile": "./img/how_to_train_your_dragon_mobile.webp",
+  "answers": ["Черепашки-ніндзя", "One Piece", "Як приборкати дракона"],
+  "correct": 2
+}, {
+  "question": "Що це?",
+  "image": "./img/jojo_bizarre_adventures.webp",
+  "imageMobile": "./img/jojo_bizarre_adventures_mobile.webp",
+  "answers": ["Jojo Bizarre Adventures", "Vocaloid", "Haikyu!!"],
+  "correct": 0
 }]
