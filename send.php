@@ -42,7 +42,7 @@ if ($token === '') {
 }
 
 // Секретний ключ зберігається на сервері!
-$turnstileSecret = '0x4AAAAAAFvj3v6i7REMGllIUXbFsGOdPzw';
+$turnstileSecret = 'TOP SECRET';
 
 if (!$turnstileSecret) {
     error_log('Turnstile secret is not configured.');
@@ -102,8 +102,8 @@ try {
     $mail->Host       = 'smtp.ukr.net';
     $mail->SMTPAuth   = true;
 
-    $mail->Username = 'nazar2025mail@ukr.net';
-    $mail->Password = 'rCiHN6DiyjpNnKQm';
+    $mail->Username = 'Secret';
+    $mail->Password = 'TOP SECRET';
 
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
     $mail->Port       = 465;
@@ -111,11 +111,11 @@ try {
     $mail->CharSet = 'UTF-8';
 
     $mail->setFrom(
-        'nazar2025mail@ukr.net',
+        'Secret',
         'Fandoms Website'
     );
 
-    $mail->addAddress('nazar2025y@gmail.com');
+    $mail->addAddress('Secret');
 
     $mail->Subject = 'Нова пропозиція з сайту';
     $mail->Body    = $message;
