@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Вхід</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="/fav2.ico" type="image/x-icon">
+    <link rel="canonical" href="https://fandomium.pp.ua/">
+</head>
+<body class='body-center'>
+    <nav>
+        <a href="fandoms">FANDOMS</a>
+        <a href="characters">CHARACTERS</a>
+        <a href="about">ABOUT</a>
+        <a href="quiz">QUIZ</a>
+        <a href="report"><img class="some" src="/report.webp" alt="Службова картинка"></a>
+	    <a href="/profile" id="selected"><img class="some" src="/user.svg" alt="Службова картинка"></a>
+    </nav>
+    <h2 class='white'>Вхід у кабінет</h2>
+    <p th:if="${param.registered}" style="color:green;">Успішно! Тепер увійдіть.</p>
+    <p th:if="${param.error}" style="color:red;">Невірний email або пароль.</p>
+    <form th:action="@{/login}" method="post">
+        <input type="email" name="username" placeholder="Твій Email" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <a id="google" href="/oauth2/authorization/google">Увійти через Google</a>
+        <button type="submit">Увійти</button>
+        <a href="register">Не маєш акаунта? Зареєструйся!</a>
+    </form>
+    <footer>
+        <a href="index">HOME</a>
+        <a href="fandoms">FANDOMS</a>
+        <a href="characters">CHARACTERS</a>
+        <a href="about">ABOUT</a>
+        <a href="quiz">QUIZ</a>
+        <a href="report">REPORT</a>
+    </footer>
+</body>
+</html>

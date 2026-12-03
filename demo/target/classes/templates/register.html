@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Реєстрація — Fandomium</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/fav2.ico" type="image/x-icon">
+    <link rel="canonical" href="https://fandomium.pp.ua/">
+</head>
+<body class="body-center">
+    <nav>
+        <a href="/fandoms">FANDOMS</a>
+        <a href="/characters">CHARACTERS</a>
+        <a href="/about">ABOUT</a>
+        <a href="/quiz">QUIZ</a>
+        <a href="/report"><img class="some" src="/report.webp" alt="Службова картинка"></a>
+        <a href="/profile" id="selected"><img class="some" src="/user.svg" alt="Службова картинка"></a>
+    </nav>
+
+    <h2 class="white">Створити акаунт</h2>
+    <p th:if="${error}" th:text="${error}" style="color: #ff6b6b; font-family: 'Inconsolata', monospace;"></p>
+
+    <form th:action="@{/register}" method="post">
+        <input type="text" name="displayName" placeholder="Твоє ім'я або нік" maxlength="25" required>
+        <input type="email" name="email" placeholder="Твій Email" maxlength="100" required>
+        <input type="password" id="password" name="password" placeholder="Пароль" required>
+
+        <div id="pass-rules">
+            <div id="r-len" class="rule-item">✗ Мінімум 8 символів</div>
+            <div id="r-num" class="rule-item">✗ Хоча б одна цифра (0-9)</div>
+            <div id="r-spec" class="rule-item">✗ Спецсимвол (!@#$%^&*)</div>
+        </div>
+
+        <a id="google" href="/oauth2/authorization/google">Продовжити з Google</a>
+        <button type="submit" id="submitBtn" disabled>Зареєструватися</button>
+    </form>
+
+    <footer>
+        <a href="/index">HOME</a>
+        <a href="/fandoms">FANDOMS</a>
+        <a href="/characters">CHARACTERS</a>
+        <a href="/about">ABOUT</a>
+        <a href="/quiz">QUIZ</a>
+        <a href="/report">REPORT</a>
+    </footer>
+
+    <script>
+        const passInput = document.getElementById('password');
+        const submitBtn = document.getElementById('submitBtn');
+        const rLen = document.getElementById('r-len');
+        const rNum = document.getElementById('r-num');
+        const rSpec = document.getElementById('r-spec');
+
+        passInput.addEventListener('input', () => {
+            const val = passInput.value;
+            const hasLen = val.length >= 8;
+            const hasNum = /\d/.test(val);
+            const hasSpec = /[!@#$%^&*(),.?":{}|<>_\-+=]/.test(val);
+
+            toggleRule(rLen, hasLen, 'Мінімум 8 символів');
+            toggleRule(rNum, hasNum, 'Хоча б одна цифра (0-9)');
+            toggleRule(rSpec, hasSpec, 'Спецсимвол (!@#$%^&*)');
+
+            submitBtn.disabled = !(hasLen && hasNum && hasSpec);
+        });
+
+        function toggleRule(el, valid, text) {
+            el.classList.toggle('valid', valid);
+            el.textContent = (valid ? '✓ ' : '✗ ') + text;
+        }
+    </script>
+</body>
+</html>

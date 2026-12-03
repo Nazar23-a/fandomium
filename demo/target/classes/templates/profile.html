@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Профіль</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="/fav2.ico" type="image/x-icon">
+    <link rel="canonical" href="https://fandomium.pp.ua/">
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js"></script>
+</head>
+<body class='body-center'>
+    <nav>
+        <a href="fandoms">FANDOMS</a>
+        <a href="characters">CHARACTERS</a>
+        <a href="about">ABOUT</a>
+        <a href="quiz">QUIZ</a>
+        <a href="report"><img class="some" src="/report.webp" alt="Службова картинка"></a>
+	<a href="/profile" id="selected"><img class="some" src="/user.svg" alt="Службова картинка"></a>
+    </nav>
+    <h2 class='white'>Привіт, <span th:text="${username}">Юзер</span>!</h2>
+    <p id='fav-empty'>Завантаження...</p>
+    <section id='fav-fan-sec'>
+        <h3 class='white'></h3>
+        <div id='fandoms' class='container'></div>
+    </section>
+    <section id='fav-char-sec'>
+        <h3 class='white'></h3>
+        <div id='characters' class='container'></div>
+    </section>
+    <form id='f' th:action="@{/logout}" method="post">
+        <button type="submit">Вийти</button>
+    </form>
+    <footer>
+        <a href="index">HOME</a>
+        <a href="fandoms">FANDOMS</a>
+        <a href="characters">CHARACTERS</a>
+        <a href="about">ABOUT</a>
+        <a href="quiz">QUIZ</a>
+        <a href="report">REPORT</a>
+    </footer>
+    <script type="module" src="/loadProfile.mjs"></script>
+</body>
+</html>
